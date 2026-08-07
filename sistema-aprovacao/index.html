@@ -158,7 +158,7 @@ src="https://www.facebook.com/tr?id=2640632553021102&ev=PageView&noscript=1"/></
 </head>
 <body>
 
-<div class="tarja">Preço de lançamento: R$ 15 até 31/08 · depois volta para R$ 49</div>
+<div class="tarja">Preço de lançamento: R$ 15 · esta oferta expira em <b id="contador">24:00:00</b> · depois volta para R$ 49</div>
 
 <!-- ================= 1. HERO ================= -->
 <div class="hero">
@@ -168,7 +168,7 @@ src="https://www.facebook.com/tr?id=2640632553021102&ev=PageView&noscript=1"/></
     <p class="sub">O Sistema Aprovação organiza automaticamente seu ciclo de estudos, revisões e questões de acordo com o tempo que você realmente tem disponível. Você abre, vê o que precisa fazer e começa.</p>
     <p style="font-size:15px; opacity:.82;">Funciona diretamente no Excel. Sem mensalidade, sem aplicativos complicados e sem precisar montar cronogramas toda semana.</p>
     <a class="cta" href="#comprar">QUERO SABER O QUE ESTUDAR TODOS OS DIAS<small>acesso imediato · pagamento único · 7 dias de garantia</small></a>
-    <p style="font-size:14px; opacity:.85;">por apenas <b>R$ 15</b> (de R$ 49) · lançamento até <b>31/08</b></p>
+    <p style="font-size:14px; opacity:.85;">por apenas <b>R$ 15</b> (de R$ 49) · só nas próximas <b>24 horas</b></p>
     <p style="font-size:13.5px; margin-top:12px; opacity:.85;">Criado por <b>Pâmela (@concurseirapcd)</b>, Analista Judiciário do TRF1, aprovada na <b>OAB aos 20 anos</b> e em <b>todos os concursos que prestou</b>.</p>
 
 <div style="max-width:340px; margin:34px auto 0; border-radius:16px; overflow:hidden; box-shadow:0 18px 50px rgba(20,10,50,.45);">
@@ -415,7 +415,7 @@ src="https://www.facebook.com/tr?id=2640632553021102&ev=PageView&noscript=1"/></
     <div class="card-preco">
       <p style="margin:0; font-size:15px; opacity:.8;">Preço cheio: <s>R$ 49</s></p>
       <div class="valor"><sup>R$</sup> 15</div>
-      <p style="margin:2px 0 0; font-size:13.5px; font-weight:800; color:#EFC77E;">PREÇO DE LANÇAMENTO · ATÉ 31/08</p>
+      <p style="margin:2px 0 0; font-size:13.5px; font-weight:800; color:#EFC77E;">PREÇO DE LANÇAMENTO · EXPIRA EM <span id="contador2">24:00:00</span></p>
       <p style="opacity:.8; font-size:13.5px;">pagamento único</p>
       <ul>
         <li>Sistema completo (planilha + aba HOJE)</li>
@@ -452,7 +452,7 @@ src="https://www.facebook.com/tr?id=2640632553021102&ev=PageView&noscript=1"/></
     <details><summary>Preciso pagar todo mês?</summary><p>Não. R$ 15 uma única vez, seu para sempre, incluindo atualizações da planilha. Sem assinatura, sem surpresa no cartão.</p></details>
     <details><summary>E se o edital do meu concurso mudar?</summary><p>A estrutura é 100% editável: você ajusta os tópicos em minutos. Nas edições específicas, quando um edital novo é publicado, a versão atualizada é enviada aos compradores sem custo.</p></details>
     <details><summary>Isso garante minha aprovação?</summary><p>Não. E desconfie de quem prometer isso. O que o Sistema garante é que seu esforço vai parar de vazar: revisões na hora certa, nenhuma matéria esquecida e clareza total do que fazer a cada dia. O estudo continua sendo seu. A organização, a gente resolve.</p></details>
-    <a class="cta" href="https://cursos.concurseirapcd.com.br/p/sistema-aprovacao">QUERO COMEÇAR AGORA<small>R$ 15 até 31/08 · acesso imediato · 7 dias de garantia</small></a>
+    <a class="cta" href="https://cursos.concurseirapcd.com.br/p/sistema-aprovacao">QUERO COMEÇAR AGORA<small>R$ 15 nas próximas 24h · acesso imediato · 7 dias de garantia</small></a>
   </div>
 </section>
 
@@ -460,6 +460,47 @@ src="https://www.facebook.com/tr?id=2640632553021102&ev=PageView&noscript=1"/></
   Sistema Aprovação © 2026 · <a href="https://concurseirapcd.com.br">concurseirapcd.com.br</a> · <a href="https://instagram.com/concurseirapcd">@concurseirapcd</a><br>
   Este produto não garante aprovação em concurso público e não possui vínculo com nenhum órgão ou banca. Resultados dependem do esforço individual. · Pagamento processado pelo Mercado Pago · Dúvidas: <a href="mailto:pamelaconcurseirapcd@gmail.com">pamelaconcurseirapcd@gmail.com</a>
 </footer>
+
+<script>
+/* Contador de 24h do preco de lancamento.
+   A contagem comeca na primeira visita da pessoa e fica guardada no
+   navegador dela, entao quem volta no mesmo dia ve o tempo que sobrou. */
+(function () {
+  var CHAVE = 'sa-oferta-inicio';
+  var DURACAO = 24 * 60 * 60 * 1000;
+  var alvos = [document.getElementById('contador'), document.getElementById('contador2')].filter(Boolean);
+  if (!alvos.length) return;
+
+  var inicio;
+  try {
+    inicio = parseInt(localStorage.getItem(CHAVE), 10);
+    if (!inicio || isNaN(inicio) || Date.now() - inicio > DURACAO) {
+      inicio = Date.now();
+      localStorage.setItem(CHAVE, String(inicio));
+    }
+  } catch (e) {
+    inicio = Date.now();
+  }
+
+  function doisDigitos(n) {
+    return n < 10 ? '0' + n : String(n);
+  }
+
+  function atualizar() {
+    var resta = Math.max(0, inicio + DURACAO - Date.now());
+    var s = Math.floor(resta / 1000);
+    var texto =
+      doisDigitos(Math.floor(s / 3600)) + ':' +
+      doisDigitos(Math.floor((s % 3600) / 60)) + ':' +
+      doisDigitos(s % 60);
+    alvos.forEach(function (el) { el.textContent = texto; });
+    if (resta === 0) clearInterval(timer);
+  }
+
+  atualizar();
+  var timer = setInterval(atualizar, 1000);
+})();
+</script>
 
 </body>
 </html>
