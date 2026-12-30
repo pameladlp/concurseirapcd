@@ -10,3 +10,4 @@
 
 .book strong{font-size:17px;letter-spacing:-.4px}
 .founder-photo{display:block;width:100%;height:auto;border-radius:16px;margin-bottom:18px}
+[hidden]{display:none!important}.faq-list details a{color:var(--pink);text-decoration:underline}
