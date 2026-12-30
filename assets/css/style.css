@@ -2269,3 +2269,6 @@ h1, h2, h3, h4, h5 {
   .page-shell > .site-header{border-radius:0}
   .page-shell > footer.hm-footer{border-radius:0}
 }
+
+/* menu com mais um item: cabe em uma linha entre 901 e 1080 px */
+@media (min-width:901px) and (max-width:1080px){ .main-nav{ gap:0 } .main-nav a:not(.header-cta){ padding-inline:.3rem; font-size:.78rem } .main-nav a.header-cta{ padding:10px 12px; font-size:13px } }
